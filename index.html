@@ -10,11 +10,17 @@
 <meta property="og:image" content="https://orrivalestudios-rgb.github.io/thumb.jpg">
 <meta property="og:url" content="https://orrivalestudios-rgb.github.io/">
 <meta name="theme-color" content="#1c1119">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231c1119%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2240%22 fill=%22%23b8925a%22%3EO%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/video/hero-poster.jpg" as="image">
 <style>
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost";src:url(assets/fonts/jost-latin-300-normal.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Jost";src:url(assets/fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Jost";src:url(assets/fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 :root{
   --ink:#1c1119;
   --bone:#ece4d6;
@@ -44,9 +50,9 @@ a{color:inherit}
 @media(max-width:720px){.bar nav a:not(.talk){display:none}}
 
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:settle 2.6s var(--ease) forwards}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.06);animation:settle 2.6s var(--ease) forwards}
 @keyframes settle{to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,17,25,.55) 0%,rgba(28,17,25,.05) 35%,rgba(28,17,25,.3) 60%,rgba(28,17,25,.97) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,17,25,.72) 0%,rgba(28,17,25,.35) 45%,rgba(28,17,25,0) 75%),linear-gradient(180deg,rgba(28,17,25,.55) 0%,rgba(28,17,25,.05) 35%,rgba(28,17,25,.3) 60%,rgba(28,17,25,.97) 100%)}
 .hero .copy{position:absolute;z-index:2;left:4vw;right:4vw;bottom:9svh;max-width:980px}
 .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7.4vw,112px);line-height:.98;letter-spacing:-.015em}
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
@@ -64,7 +70,6 @@ a{color:inherit}
 .cue::after{content:"";display:inline-block;width:1px;height:60px;background:var(--bone);margin-top:12px;animation:drip 2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media(max-width:720px){.cue{display:none}}
-.mute{position:absolute;z-index:3;top:80px;right:4vw;background:rgba(28,17,25,.5);border:1px solid rgba(236,228,214,.3);color:var(--bone);border-radius:30px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
 
 .intro{padding:16vh 0 12vh}
 .intro p.big{font-family:var(--serif);font-size:clamp(28px,3.6vw,50px);line-height:1.18;max-width:960px}
@@ -74,10 +79,11 @@ a{color:inherit}
 .story{position:relative}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr minmax(0,min(42vw,520px));gap:5vw;align-items:center;padding:0 6vw}
 .stage .left{position:relative;height:60svh}
-.worry{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
-.worry q{font-family:var(--serif);font-style:italic;font-size:clamp(34px,4.6vw,72px);line-height:1.05}
-.worry q .wd{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(6px);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s}
-.worry.on q .wd{opacity:1;transform:none;filter:none}
+.worry{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;pointer-events:none;opacity:0;transition:opacity .4s}
+.worry.on{opacity:1}
+.worry .q{font-family:var(--serif);font-style:italic;font-size:clamp(34px,4.6vw,72px);line-height:1.05}
+.worry .q .wd{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(6px);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s}
+.worry.on .q .wd{opacity:1;transform:none;filter:none}
 .worry .who{margin-top:24px;font-size:14px;color:var(--bone2);opacity:0;transition:opacity .6s .3s}
 .worry .ans{margin-top:30px;max-width:440px;font-size:17px;opacity:0;transform:translateY(14px);transition:opacity .7s .45s var(--ease),transform .7s .45s var(--ease)}
 .worry .ans b{font-weight:500;color:var(--brass)}
@@ -93,14 +99,14 @@ a{color:inherit}
 .count .ticks i.on{background:var(--brass)}
 .story-head{position:absolute;left:6vw;top:13svh;font-size:14px;color:var(--bone2)}
 @media(max-width:820px){
-  .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:2svh;padding:13svh 6vw 9svh;align-items:start}
-  .stage .left{height:31svh}
+  .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:2svh;padding:11svh 6vw 8svh;align-items:start}
+  .stage .left{height:27svh}
   .worry{justify-content:flex-start}
-  .worry q{font-size:clamp(27px,7.4vw,40px)}
+  .worry .q{font-size:clamp(27px,7.4vw,40px)}
   .worry .ans{margin-top:12px;font-size:15px}
   .worry .who{margin-top:8px;font-size:13px}
   .frame{justify-self:center;height:min(48svh,112vw);width:auto;max-width:100%}
-  .story-head{top:8.5svh;font-size:13px}
+  .story-head{display:none}
   .count{bottom:3svh}
 }
 
@@ -114,14 +120,6 @@ a{color:inherit}
 .clip .cap b{color:var(--bone);font-weight:400}
 @media(max-width:820px){.reel{grid-template-columns:1fr;gap:6vh}.reel .clip:last-child{max-width:62vw}}
 
-.commercial{margin-top:16vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:center}
-.commercial video{width:100%;border-radius:4px;background:#000;max-height:86svh;object-fit:contain}
-.commercial h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.05}
-.commercial p{margin-top:18px;color:var(--bone2);max-width:460px}
-.fmt{display:flex;gap:8px;margin-top:24px}
-.fmt button{background:none;border:1px solid rgba(236,228,214,.35);color:var(--bone);border-radius:30px;padding:7px 16px;font:inherit;font-size:13px;cursor:pointer}
-.fmt button[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
-@media(max-width:820px){.commercial{grid-template-columns:1fr}}
 
 .camp{margin-top:12vh}
 .camp header{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
@@ -156,24 +154,63 @@ a{color:inherit}
 
 .close{background:var(--emerald);margin-top:18vh;padding:16vh 0}
 .close h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,100px);line-height:.98}
-.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;margin-top:8vh}
-.price{border:1px solid rgba(236,228,214,.28);border-radius:4px;padding:28px}
-.price .n{font-family:var(--serif);font-size:24px}
-.price .v{font-family:var(--serif);font-size:46px;line-height:1.1;margin-top:10px}
-.price .v small{font-family:var(--sans);font-size:14px;color:rgba(236,228,214,.75);margin-left:8px}
-.price p{margin-top:10px;font-size:15px;color:rgba(236,228,214,.85)}
 .close .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:8vh}
 .close .fine{margin-top:28px;font-size:14px;color:rgba(236,228,214,.8);max-width:620px}
-@media(max-width:820px){.prices{grid-template-columns:1fr;gap:16px}}
 footer{padding:8vh 0;font-size:13px;color:var(--bone2)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+
+.commercial{margin-top:16vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:center}
+.cvwrap{position:relative}
+.commercial video{width:100%;border-radius:4px;background:#000;max-height:86svh;object-fit:contain}
+.cvwrap .pp{position:absolute;left:14px;bottom:14px;background:rgba(28,17,25,.65);color:var(--bone);border:1px solid rgba(236,228,214,.35);border-radius:30px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.commercial h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.05}
+.commercial p{margin-top:18px;color:var(--bone2);max-width:460px}
+.fmt{display:flex;gap:8px;margin-top:24px}
+.fmt button{background:none;border:1px solid rgba(236,228,214,.35);color:var(--bone);border-radius:30px;padding:7px 16px;font:inherit;font-size:13px;cursor:pointer}
+.fmt button[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+@media(max-width:820px){.commercial{grid-template-columns:1fr}}
+
+/* product stays exact */
+.exact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:center;padding:6vh 0 14vh}
+.exact h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,74px);line-height:1}
+.exact p{margin-top:22px;color:var(--bone2);max-width:480px}
+.exact ul{margin-top:28px;list-style:none;display:grid;gap:12px}
+.exact li{padding-left:28px;position:relative}
+.exact li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:1px;background:var(--brass)}
+.loupe-box{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;cursor:none;touch-action:pan-y}
+.loupe-box img{width:100%;height:100%;object-fit:cover}
+.loupe{position:absolute;width:190px;height:190px;border-radius:50%;border:1px solid rgba(236,228,214,.85);box-shadow:0 10px 40px rgba(0,0,0,.55);pointer-events:none;background-repeat:no-repeat;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s var(--ease)}
+.loupe.on{opacity:1;transform:scale(1)}
+.loupe-hint{position:absolute;left:16px;bottom:14px;font-size:13px;background:rgba(28,17,25,.6);padding:5px 12px;border-radius:30px}
+@media(max-width:820px){.exact{grid-template-columns:1fr}.loupe{width:140px;height:140px}}
+
+/* quote builder */
+.qb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4vw;margin-top:8vh;align-items:start}
+.qb fieldset{border:0;margin-bottom:34px}
+.qb legend{font-family:var(--serif);font-size:24px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{background:none;border:1px solid rgba(236,228,214,.4);color:var(--bone);border-radius:40px;padding:10px 18px;font:inherit;font-size:15px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.chips button:hover{border-color:var(--bone)}
+.chips button[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.step{display:inline-flex;align-items:center;border:1px solid rgba(236,228,214,.4);border-radius:40px}
+.step button{background:none;border:0;color:var(--bone);width:46px;height:46px;font-size:22px;cursor:pointer}
+.step output{min-width:48px;text-align:center;font-family:var(--serif);font-size:26px}
+.total{position:sticky;top:110px;border:1px solid rgba(236,228,214,.3);border-radius:6px;padding:32px;background:rgba(0,0,0,.12)}
+.total .lab{font-size:14px;color:rgba(236,228,214,.75)}
+.total .amt{font-family:var(--serif);font-size:clamp(52px,6vw,84px);line-height:1;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.total .brk{font-size:15px;color:rgba(236,228,214,.85);min-height:3em}
+.total .send{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.total .fine{margin-top:20px}
+.copied{font-size:13px;color:var(--bone);margin-top:10px;min-height:1.2em}
+@media(max-width:820px){.qb{grid-template-columns:1fr}.total{position:sticky;top:auto;bottom:10px;background:#174538;box-shadow:0 -10px 30px rgba(0,0,0,.25);padding:20px}.total .amt{font-size:44px}}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
 .static{display:none;gap:8vh}
 .static article{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
-.static q{font-family:var(--serif);font-style:italic;font-size:34px;line-height:1.1}
+.static .q{font-family:var(--serif);font-style:italic;font-size:34px;line-height:1.1}
 .static img{border-radius:4px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -201,8 +238,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <main id="top">
 
 <section class="hero" aria-label="Introduction">
-  <video id="heroVid" muted loop playsinline autoplay preload="auto" poster="shalimar-poster.jpg" aria-label="Shalimar jewellery commercial, concept work"></video>
-  <button class="mute" id="heroMute" type="button" aria-pressed="false">Sound on</button>
+  <video id="heroVid" muted loop playsinline autoplay preload="auto" poster="assets/video/hero-poster.jpg" aria-label="Shalimar jewellery commercial, short loop, concept work"></video>
   <div class="copy">
     <h1 aria-label="Research-led, properly designed ads, built to convert.">
       <span class="w" aria-hidden="true"><span style="animation-delay:.15s">Research-led,</span></span>
@@ -227,6 +263,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <p class="note rv">Everything here is concept work for brands we invented, to show the method. Claims such as burn time belong to those invented products; in client work we only state what you can confirm.</p>
 </section>
 
+<section class="wrap exact" aria-labelledby="exact-h">
+  <div>
+    <h2 id="exact-h" class="rv">Your product stays your product.</h2>
+    <p class="rv">We never redesign, recolour or "improve" what you sell. Every ad is checked against your own photos at full size, and if anything differs, even slightly, we redo it before you see it.</p>
+    <ul class="rv">
+      <li>Logo, label and printed text exactly as they are</li>
+      <li>Same colours, materials and finish</li>
+      <li>Same stitching, stones, parts and proportions</li>
+    </ul>
+  </div>
+  <div class="loupe-box rv" id="loupeBox">
+    <img id="loupeImg" alt="Close-up wallet ad showing the grain and saddle stitching" loading="lazy">
+    <div class="loupe" id="loupe"></div>
+    <span class="loupe-hint" id="loupeHint">Move over the image to inspect the stitching</span>
+  </div>
+</section>
+
 <section class="story" id="story" aria-label="Buyer worries and the ads that answer them">
   <div class="stage" id="stage">
     <span class="story-head">What buyers say, and the ad we made for it</span>
@@ -239,27 +292,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="sec wrap" id="motion" aria-labelledby="motion-h">
   <h2 id="motion-h" class="rv">Ads that move.</h2>
-  <p class="lede rv">Real camera motion built from product stills: a light sweep across the stitching, a slow pass along the slim edge, then the gift box. Text lands as each point is shown.</p>
+  <p class="lede rv">Real camera motion built from product stills: a light sweep across the stitching, a slow pass along the slim edge, then the gift box. One product, cut three ways for feed, short placements and Stories.</p>
   <div class="reel">
     <figure class="clip">
-      <video data-auto muted loop playsinline preload="none" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/90214ee8-c548-4de2-9750-e1e66abaf4f5.jpg" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/f09bb200-508a-4ad7-af61-b4edec0fadda.mp4"></video>
+      <video data-auto muted loop playsinline preload="none" poster="assets/video/wallet15-poster.jpg" src="assets/video/wallet15.mp4"></video>
       <figcaption class="cap"><b>Tallow &amp; Thread bifold</b>, 15 seconds, feed</figcaption>
     </figure>
     <figure class="clip">
-      <video data-auto muted loop playsinline preload="none" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/ea7269b1-90dd-4ea6-932d-469dbb608d0d.jpg" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/8ce8a366-dabf-4302-b433-a62013410f0b.mp4"></video>
+      <video data-auto muted loop playsinline preload="none" poster="assets/video/wallet10-poster.jpg" src="assets/video/wallet10.mp4"></video>
       <figcaption class="cap"><b>Same wallet, cut down</b>, 10 seconds</figcaption>
     </figure>
     <figure class="clip">
-      <video data-auto muted loop playsinline preload="none" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/b08f83c2-3562-492a-846e-f4e14caa5f22.mp4"></video>
+      <video data-auto muted loop playsinline preload="none" poster="assets/video/wallet-story-poster.jpg" src="assets/video/wallet-story.mp4"></video>
       <figcaption class="cap"><b>Story version</b>, 9:16</figcaption>
     </figure>
   </div>
 
-  <div class="commercial">
-    <video id="comVid" controls playsinline preload="none" poster="shalimar-poster.jpg" src="shalimar-commercial-4x5.mp4"></video>
+  <div class="commercial" id="commercial">
+    <div class="cvwrap">
+      <video id="comVid" muted loop playsinline preload="none" poster="shalimar-poster.jpg" src="shalimar-commercial-4x5.mp4" aria-label="Shalimar jewellery commercial, concept work"></video>
+      <button class="pp" type="button" id="comPP">Play</button>
+    </div>
     <div>
-      <h3 class="rv">Shalimar, a jewellery commercial</h3>
-      <p class="rv">Twenty-one seconds of blue-hour light around a Mughal-inlay collar we designed: how it catches the light, how it sits when worn, and a closing card that tells the buyer how to order.</p>
+      <h3 class="rv">Shalimar, the full commercial</h3>
+      <p class="rv">The loop at the top of this page is a few seconds of it. Here is all of it: blue-hour light around a Mughal-inlay collar we designed, how it catches the light, how it sits when worn, and a closing card that tells the buyer how to order.</p>
       <div class="fmt" role="group" aria-label="Commercial format">
         <button type="button" data-src="shalimar-commercial-4x5.mp4" aria-pressed="true">Feed 4:5</button>
         <button type="button" data-src="shalimar-commercial-9x16.mp4" aria-pressed="false">Reels 9:16</button>
@@ -269,8 +325,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 
 <section class="sec wrap" id="work" aria-labelledby="work-h">
-  <h2 id="work-h" class="rv">Four campaigns, one method.</h2>
-  <p class="lede rv">Each set gives you several angles on the same product, so you can test which worry your buyers care about most. Tap any ad to see it large.</p>
+  <h2 id="work-h" class="rv">Four products. Four different problems.</h2>
+  <p class="lede rv">No template. Each product gets its own research, its own angles and its own look, so you can test which worry your buyers care about most. Tap any ad to see it large.</p>
   <div id="camps"></div>
 </section>
 
@@ -286,25 +342,42 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="close" id="price" aria-labelledby="price-h">
   <div class="wrap">
-    <h2 id="price-h" class="rv">What are you promoting next?</h2>
-    <div class="prices">
-      <div class="price"><div class="n">One still ad</div><div class="v">$35<small>PKR 3,500</small></div><p>One researched ad, 4:5, in 4K.</p></div>
-      <div class="price"><div class="n">A set of four</div><div class="v">$99<small>PKR 12,000</small></div><p>Four angles on one product, ready to test.</p></div>
-      <div class="price"><div class="n">Motion ad</div><div class="v">$79<small>PKR 9,000</small></div><p>5 to 8 seconds. 10 to 15 seconds is $129 (PKR 15,000).</p></div>
+    <h2 id="price-h" class="rv">Build your quote.</h2>
+    <div class="qb">
+      <div>
+        <fieldset><legend>Where is your brand based?</legend>
+          <div class="chips" data-k="cc"><button type="button" data-v="pk" aria-pressed="false">Pakistan</button><button type="button" data-v="us" aria-pressed="false">United States</button><button type="button" data-v="xx" aria-pressed="false">Somewhere else</button></div>
+        </fieldset>
+        <fieldset><legend>How many products?</legend>
+          <div class="step"><button type="button" id="pm" aria-label="Fewer products">&minus;</button><output id="pn">1</output><button type="button" id="pp" aria-label="More products">+</button></div>
+        </fieldset>
+        <fieldset><legend>Still ads for each product</legend>
+          <div class="chips" data-k="st"><button type="button" data-v="0" aria-pressed="false">None</button><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="4" aria-pressed="true">4</button><button type="button" data-v="6" aria-pressed="false">6</button><button type="button" data-v="8" aria-pressed="false">8</button></div>
+        </fieldset>
+        <fieldset><legend>Motion ad for each product</legend>
+          <div class="chips" data-k="mo"><button type="button" data-v="0" aria-pressed="true">None</button><button type="button" data-v="s" aria-pressed="false">5 to 8 seconds</button><button type="button" data-v="l" aria-pressed="false">10 to 15 seconds</button></div>
+        </fieldset>
+      </div>
+      <div class="total" aria-live="polite">
+        <div class="lab" id="qlab">Choose where your brand is based to see your price</div>
+        <div class="amt" id="qamt">&nbsp;</div>
+        <div class="brk" id="qbrk"></div>
+        <div class="send" id="qsend" hidden>
+          <a class="btn solid" id="qwa" href="https://wa.me/923264951060" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="btn line" id="qig" href="https://ig.me/m/orrivalestudios" target="_blank" rel="noopener">Send on Instagram</a>
+          <a class="btn line" id="qem" href="mailto:orrivalestudios@gmail.com">Email us</a>
+        </div>
+        <div class="copied" id="qcopy"></div>
+        <p class="fine">An estimate, not an invoice. We confirm the final price after seeing your product, before you pay anything. Paid upfront. If the product in an ad doesn't match yours, we redo it free. Agencies and monthly work: ask us.</p>
+      </div>
     </div>
-    <div class="ctas">
-      <a class="btn solid" href="https://ig.me/m/orrivalestudios">Message us on Instagram</a>
-      <a class="btn line" href="https://wa.me/923264951060">WhatsApp</a>
-      <a class="btn line" href="mailto:orrivalestudios@gmail.com">orrivalestudios@gmail.com</a>
-    </div>
-    <p class="fine">Tell us the product and how many ads you need, and we'll reply with the ads we'd make and one clear price. Paid upfront. If the product in an ad doesn't match yours, we redo it free.</p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Orrivale Studios, Lahore. Working with brands in Pakistan and the US.</span>
+    <span>&copy; 2026 Orrivale Studios, Lahore. Working with brands in Pakistan and the US. <a href="https://www.instagram.com/orrivalestudios/">Instagram</a></span>
     <span>Concept work for invented brands. AI-assisted, human-directed.</span>
   </div>
 </footer>
@@ -318,30 +391,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div>
 
 <script>
-const CDN="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/";
 const A={
- p1:{w:"d59c0637-0db6-4475-aaef-2ae27e0529ad.webp",j:"ddfab6db-e8b3-4f0c-85c2-6b9afdb4f1b3.jpg",t:"Made to outlast the workday."},
- p2:{w:"f81238b6-b7d0-448c-9a77-791e3dda8068.webp",j:"c2757069-9a7b-46b5-965a-4056599ab7a8.jpg",t:"Don't blind-buy a full bottle."},
- p3:{w:"9f4f340f-e1aa-4e3f-93db-3469a935d86b.webp",j:"b37269d7-6ff7-458b-bf87-f4e99e493cc2.jpg",t:"Wear it close."},
- p4:{w:"7d742e1d-9279-43ff-b9d7-3b05bca405e1.webp",j:"2aaf16ae-e9a8-490f-adeb-bce37aa1f73e.jpg",t:"Four real notes. Named, not hidden."},
- j1:{w:"67fb9049-b3c7-43b5-94d9-f0b82219033b.webp",j:"3d5dd15d-e3c4-4273-bdf4-793ea75e9ca8.jpg",t:"Worn close. Kept for life."},
- j3:{w:"5ddbe786-95bf-434e-9e8c-17e993ae645e.webp",j:"dd90afe6-cc91-4b53-afc1-fffa89ebc7cc.jpg",t:"The Emerald Collar. Pre-order on WhatsApp."},
- w1:{w:"d42235fb-0be6-498f-8b43-7c06058eef68.webp",j:"fec4a435-ba7a-450e-8cd8-5a7fdf267a55.jpg",t:"Stop sitting on a brick."},
- w2:{w:"de5fff50-ce19-42de-95f9-6458b11708f9.webp",j:"79c1cbbe-c693-4b6f-ac10-5149c8bdb288.jpg",t:"Full-grain leather you can see."},
- w3:{w:"e5981084-a221-419c-a094-ee64b1cbb1e8.webp",j:"cf29441c-a1a7-4c62-b036-4f00e4bd6ae5.jpg",t:"Made to be carried every day."},
- w4:{w:"84421462-177e-43a2-80e4-9f433e085b38.webp",j:"2468a8b4-5423-4731-8baa-334f2fb85905.jpg",t:"The gift he carries daily."},
- c1:{w:"f51e80b1-2de6-4aa0-be91-d7cb8dd03aca.webp",j:"c0cefdf8-e5a2-4f0b-a090-47d6611dbce7.jpg",t:"Smells like a cabin at midnight."},
- c2:{w:"28343236-0b26-4be4-a753-9456374d2e4b.webp",j:"705797c5-303c-4d5b-ac1b-5f4499a0a137.jpg",t:"The gift she'll actually light."},
- c3:{w:"edfe9676-cd74-439f-8f93-ef47a536bae0.webp",j:"d5519edb-8959-45bf-a2ff-4d28ef5c552a.jpg",t:"Up to 50 hours. One wick."},
- c4:{w:"b256936c-b98e-4682-8ec3-72b9851da1ca.webp",j:"4c8117f4-38ca-435b-863d-e4d76059d138.jpg",t:"Tired of candles that fade?"}
+ p1:{w:"assets/ads/p1.webp",j:"assets/4k/p1.jpg",t:"Made to outlast the workday."},
+ p2:{w:"assets/ads/p2.webp",j:"assets/4k/p2.jpg",t:"Don't blind-buy a full bottle."},
+ p3:{w:"assets/ads/p3.webp",j:"assets/4k/p3.jpg",t:"Wear it close."},
+ p4:{w:"assets/ads/p4.webp",j:"assets/4k/p4.jpg",t:"Four real notes. Named, not hidden."},
+ j1:{w:"assets/ads/j1.webp",j:"assets/4k/j1.jpg",t:"Worn close. Kept for life."},
+ j3:{w:"assets/ads/j3.webp",j:"assets/4k/j3.jpg",t:"The Emerald Collar. Pre-order on WhatsApp."},
+ w1:{w:"assets/ads/w1.webp",j:"assets/4k/w1.jpg",t:"Stop sitting on a brick."},
+ w2:{w:"assets/ads/w2.webp",j:"assets/4k/w2.jpg",t:"Full-grain leather you can see."},
+ w3:{w:"assets/ads/w3.webp",j:"assets/4k/w3.jpg",t:"Made to be carried every day."},
+ w4:{w:"assets/ads/w4.webp",j:"assets/4k/w4.jpg",t:"The gift he carries daily."},
+ c1:{w:"assets/ads/c1.webp",j:"assets/4k/c1.jpg",t:"Smells like a cabin at midnight."},
+ c2:{w:"assets/ads/c2.webp",j:"assets/4k/c2.jpg",t:"The gift she'll actually light."},
+ c3:{w:"assets/ads/c3.webp",j:"assets/4k/c3.jpg",t:"Up to 50 hours. One wick."},
+ c4:{w:"assets/ads/c4.webp",j:"assets/4k/c4.jpg",t:"Tired of candles that fade?"}
 };
 const STORY=[
- {k:"p2",q:"I'm not paying that much for a perfume I've never smelled.",who:"What fragrance buyers say about blind-buying",a:"So the ad leads with a <b>discovery set</b>: try it before the full bottle."},
- {k:"p1",q:"Smells amazing at nine. Gone by lunch.",who:"A common complaint in fragrance reviews",a:"So the ad is about <b>staying power</b>, across a long workday."},
- {k:"w1",q:"My wallet is so thick it hurts to sit down.",who:"What wallet buyers say about bulk",a:"So the ad shows the <b>slim edge</b> before anything else."},
- {k:"w2",q:"How do I know it's real leather?",who:"What wallet buyers ask before paying",a:"So the ad goes in close on the <b>grain and stitching</b>."},
- {k:"c4",q:"Every candle I buy stops smelling after a week.",who:"What candle buyers say about scent",a:"So the ad <b>names the frustration</b> and answers it."},
- {k:"j3",q:"Love it. But how do I actually order?",who:"A question under almost every jewellery post",a:"So the closing ad <b>says exactly how</b>: pre-order on WhatsApp."}
+ {k:"p2",q:"I'm not paying that much for a perfume I've never smelled.",who:"Paraphrased from fragrance forums",a:"So the ad leads with a <b>discovery set</b>: try it before the full bottle."},
+ {k:"p1",q:"Smells amazing at nine. Gone by lunch.",who:"Paraphrased from fragrance reviews",a:"So the ad is about <b>staying power</b>, across a long workday."},
+ {k:"w1",q:"My wallet is so thick it hurts to sit down.",who:"Paraphrased from wallet reviews",a:"So the ad shows the <b>slim edge</b> before anything else."},
+ {k:"w2",q:"How do I know it's real leather?",who:"Paraphrased from buyer questions",a:"So the ad goes in close on the <b>grain and stitching</b>."},
+ {k:"c4",q:"Every candle I buy stops smelling after a week.",who:"Paraphrased from candle reviews",a:"So the ad <b>names the frustration</b> and answers it."},
+ {k:"j3",q:"Love it. But how do I actually order?",who:"Paraphrased from jewellery post comments",a:"So the closing ad <b>says exactly how</b>: pre-order on WhatsApp."}
 ];
 const CAMPS=[
  {n:"ZAYVAR, an oud extrait",d:"Built from what fragrance buyers say: they won't blind-buy, they're tired of scents that fade, and they want to know what's inside.",k:["p1","p2","p3","p4"]},
@@ -352,10 +424,8 @@ const CAMPS=[
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const hv=document.getElementById("heroVid");
-hv.src=(innerHeight/innerWidth>1.15)?"shalimar-commercial-9x16.mp4":"shalimar-commercial-4x5.mp4";
-if(RM){hv.removeAttribute("autoplay");hv.controls=true}else{hv.play().catch(()=>{})}
-const hm=document.getElementById("heroMute");
-hm.onclick=()=>{hv.muted=!hv.muted;hm.textContent=hv.muted?"Sound on":"Sound off";hm.setAttribute("aria-pressed",String(!hv.muted));if(hv.paused)hv.play().catch(()=>{})};
+hv.src=(innerHeight/innerWidth>1.15)?"assets/video/hero-loop-9x16.mp4":"assets/video/hero-loop-4x5.mp4";
+if(RM){hv.removeAttribute("autoplay")}else{hv.play().catch(()=>{})}
 
 const bar=document.getElementById("bar");
 addEventListener("scroll",()=>bar.classList.toggle("solid",scrollY>innerHeight*.6),{passive:true});
@@ -363,13 +433,14 @@ addEventListener("scroll",()=>bar.classList.toggle("solid",scrollY>innerHeight*.
 const W=document.getElementById("worries"),F=document.getElementById("frame"),T=document.getElementById("ticks"),S=document.getElementById("static");
 STORY.forEach((s,i)=>{
   const d=document.createElement("div");d.className="worry";
-  const words=s.q.split(" ").map((w,j)=>`<span class="wd" style="transition-delay:${j*45}ms">${w}</span>`).join(" ");
-  d.innerHTML=`<q>${words}</q><span class="who">${s.who}</span><p class="ans">${s.a}</p>`;
+  const ws_=("\u201C"+s.q+"\u201D").split(" ");
+  const words=ws_.map((w,j)=>`<span class="wd" style="transition-delay:${j*45}ms">${w}</span>`).join(" ");
+  d.innerHTML=`<p class="q">${words}</p><span class="who">${s.who}</span><p class="ans">${s.a}</p>`;
   W.appendChild(d);
-  const im=new Image();im.src=CDN+A[s.k].w;im.alt="Ad: "+A[s.k].t;im.decoding="async";F.appendChild(im);
+  const im=new Image();im.src=A[s.k].w;im.alt="Ad: "+A[s.k].t;im.decoding="async";F.appendChild(im);
   T.appendChild(document.createElement("i"));
   const ar=document.createElement("article");
-  ar.innerHTML=`<div><q>${s.q}</q><p style="margin-top:16px;color:var(--bone2)">${s.a}</p></div><img src="${CDN+A[s.k].w}" alt="Ad: ${A[s.k].t}" loading="lazy">`;
+  ar.innerHTML=`<div><p class="q">\u201C${s.q}\u201D</p><p style="margin-top:16px;color:var(--bone2)">${s.a}</p></div><img src="${A[s.k].w}" alt="Ad: ${A[s.k].t}" loading="lazy">`;
   S.appendChild(ar);
 });
 const story=document.getElementById("story");
@@ -400,13 +471,13 @@ CAMPS.forEach(c=>{
   c.k.forEach(k=>{
     const idx=flat.length;flat.push({k,camp:c.n});
     const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","View ad: "+A[k].t);
-    b.innerHTML=`<img src="${CDN+A[k].w}" alt="" loading="lazy" decoding="async"><div class="t">${A[k].t}</div>`;
+    b.innerHTML=`<img src="${A[k].w}" alt="" loading="lazy" decoding="async"><div class="t">${A[k].t}</div>`;
     b.onclick=()=>openLb(idx,b);r.appendChild(b);
   });
   s.appendChild(r);C.appendChild(s);
 });
 const lb=document.getElementById("lb"),li=lb.querySelector("img"),lm=lb.querySelector(".meta");let li_i=0,opener=null;
-function show(i){li_i=(i+flat.length)%flat.length;const f=flat[li_i],a=A[f.k];li.src=CDN+a.w;li.alt="Ad: "+a.t;lm.innerHTML=`${f.camp}. <a href="${CDN+a.j}" target="_blank" rel="noopener">Open the full 4K file</a>`}
+function show(i){li_i=(i+flat.length)%flat.length;const f=flat[li_i],a=A[f.k];li.src=a.w;li.alt="Ad: "+a.t;lm.innerHTML=`${f.camp}. <a href="${a.j}" target="_blank" rel="noopener">Open the full 4K file</a>`}
 function openLb(i,b){opener=b;show(i);lb.classList.add("open");lb.querySelector(".x").focus();document.body.style.overflow="hidden"}
 function closeLb(){lb.classList.remove("open");document.body.style.overflow="";opener&&opener.focus()}
 lb.querySelector(".x").onclick=closeLb;
@@ -418,10 +489,57 @@ let tx=0;lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:tr
 lb.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(li_i+(dx<0?1:-1))});
 
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!RM){v.preload="auto";v.play().catch(()=>{})}}else v.pause()}),{threshold:.4});
-document.querySelectorAll("video[data-auto]").forEach(v=>{vo.observe(v);if(RM)v.controls=true});
+document.querySelectorAll("video[data-auto]").forEach(v=>{vo.observe(v)});
 new IntersectionObserver(es=>es.forEach(e=>{if(RM)return;e.isIntersecting?hv.play().catch(()=>{}):hv.pause()})).observe(hv);
 
-const cv=document.getElementById("comVid");
+
+/* loupe */
+const lbx=document.getElementById("loupeBox"),lim=document.getElementById("loupeImg"),lp=document.getElementById("loupe"),lh=document.getElementById("loupeHint");
+const BIG=A.w2.j;lim.src=A.w2.w;
+function moveLoupe(x,y){const r=lbx.getBoundingClientRect();const px=x-r.left,py=y-r.top;if(px<0||py<0||px>r.width||py>r.height){lp.classList.remove("on");return}
+ const z=3,size=lp.offsetWidth;lp.style.left=(px-size/2)+"px";lp.style.top=(py-size/2)+"px";
+ lp.style.backgroundImage=`url(${BIG})`;lp.style.backgroundSize=(r.width*z)+"px "+(r.height*z)+"px";
+ lp.style.backgroundPosition=(-(px*z-size/2))+"px "+(-(py*z-size/2))+"px";lp.classList.add("on");lh.style.opacity=0}
+lbx.addEventListener("pointermove",e=>moveLoupe(e.clientX,e.clientY));
+lbx.addEventListener("pointerdown",e=>moveLoupe(e.clientX,e.clientY));
+lbx.addEventListener("pointerleave",()=>lp.classList.remove("on"));
+if(matchMedia("(hover:none)").matches)lh.textContent="Touch the image to inspect the stitching";
+
+/* quote builder */
+const Q={cc:null,n:1,st:4,mo:"0"};
+const PR={pk:{cur:"PKR ",one:3500,set:12000,extra:2500,ms:9000,madd:7000,ml:15000},us:{cur:"$",one:35,set:99,extra:20,ms:79,madd:59,ml:129}};
+function stillsPrice(n,p){if(n<=0)return 0;if(n<4)return Math.min(n*p.one,p.set);return p.set+(n-4)*p.extra}
+function fmt(v,p){return p.cur+v.toLocaleString("en-US")}
+function calc(){
+ const lab=document.getElementById("qlab"),amt=document.getElementById("qamt"),brk=document.getElementById("qbrk"),snd=document.getElementById("qsend");
+ if(!Q.cc){return}
+ const p=PR[Q.cc==="pk"?"pk":"us"];
+ const st=+Q.st;let m=0,mtxt="";
+ if(Q.mo==="s"){m=st>0?p.madd:p.ms;mtxt="a 5 to 8 second motion ad"}
+ if(Q.mo==="l"){m=p.ml;mtxt="a 10 to 15 second motion ad"}
+ const per=stillsPrice(st,p)+m,tot=per*Q.n;
+ if(tot===0){lab.textContent="Pick at least one still or motion ad";amt.innerHTML="&nbsp;";brk.textContent="";snd.hidden=true;return}
+ lab.textContent="Estimated total";amt.textContent=fmt(tot,p);
+ const parts=[];if(st)parts.push(st+(st===1?" still ad":" still ads"));if(mtxt)parts.push(mtxt);
+ brk.textContent=`${Q.n} ${Q.n===1?"product":"products"}, each with ${parts.join(" and ")}. ${Q.n>1?fmt(per,p)+" per product.":""}`;
+ snd.hidden=false;
+ const where={pk:"Pakistan",us:"the US",xx:"outside Pakistan and the US"}[Q.cc];
+ const msg=`Hi Orrivale, I'd like a quote. My brand is based in ${where}. ${Q.n} ${Q.n===1?"product":"products"}, each with ${parts.join(" and ")}. Your site estimated ${fmt(tot,p)}.`;
+ document.getElementById("qwa").href="https://wa.me/923264951060?text="+encodeURIComponent(msg);
+ document.getElementById("qem").href="mailto:orrivalestudios@gmail.com?subject="+encodeURIComponent("Quote request")+"&body="+encodeURIComponent(msg);
+ document.getElementById("qig").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg).then(()=>{document.getElementById("qcopy").textContent="Your quote details are copied. Paste them into the Instagram message."}).catch(()=>{})};
+}
+document.querySelectorAll(".chips").forEach(g=>g.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");Q[g.dataset.k]=b.dataset.v;calc()}));
+const pn=document.getElementById("pn");
+document.getElementById("pm").onclick=()=>{Q.n=Math.max(1,Q.n-1);pn.textContent=Q.n;calc()};
+document.getElementById("pp").onclick=()=>{Q.n=Math.min(20,Q.n+1);pn.textContent=Q.n;calc()};
+
+/* full commercial: plays muted when visible */
+const cv=document.getElementById("comVid"),cpp=document.getElementById("comPP");let userPaused=false;
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!userPaused&&!RM){cv.preload="auto";cv.play().catch(()=>{})}else if(!e.isIntersecting)cv.pause()}),{threshold:.35}).observe(cv);
+cv.addEventListener("play",()=>cpp.textContent="Pause");cv.addEventListener("pause",()=>cpp.textContent="Play");
+cpp.onclick=()=>{if(cv.paused){userPaused=false;cv.play().catch(()=>{})}else{userPaused=true;cv.pause()}};
 document.querySelectorAll(".fmt button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".fmt button").forEach(x=>x.setAttribute("aria-pressed","false"));
   b.setAttribute("aria-pressed","true");const t=cv.currentTime,pl=!cv.paused;cv.src=b.dataset.src;cv.currentTime=t;if(pl)cv.play().catch(()=>{});
