@@ -203,7 +203,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .total .send{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .total .fine{margin-top:20px}
 .copied{font-size:13px;color:var(--bone);margin-top:10px;min-height:1.2em}
-@media(max-width:820px){.qb{grid-template-columns:1fr}.total{position:sticky;top:auto;bottom:10px;background:#174538;box-shadow:0 -10px 30px rgba(0,0,0,.25);padding:20px}.total .amt{font-size:44px}}
+.qbar{display:none}
+@media(max-width:820px){.qb{grid-template-columns:1fr}.total{position:relative;top:0}
+ .qbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#174538;border:1px solid rgba(236,228,214,.3);border-radius:40px;padding:10px 10px 10px 20px;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:translateY(140%);transition:transform .4s var(--ease)}
+ .qbar.on{transform:none}
+ .qbar b{font-family:var(--serif);font-weight:400;font-size:26px}
+ .qbar a{background:var(--bone);color:var(--ink);text-decoration:none;border-radius:30px;padding:9px 16px;font-size:14px}
+ .qb fieldset:last-of-type{margin-bottom:96px}
+ body{padding-bottom:env(safe-area-inset-bottom)}}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -358,7 +365,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <div class="chips" data-k="mo"><button type="button" data-v="0" aria-pressed="true">None</button><button type="button" data-v="s" aria-pressed="false">5 to 8 seconds</button><button type="button" data-v="l" aria-pressed="false">10 to 15 seconds</button></div>
         </fieldset>
       </div>
-      <div class="total" aria-live="polite">
+      <div class="total" id="qtotal" aria-live="polite">
         <div class="lab" id="qlab">Choose where your brand is based to see your price</div>
         <div class="amt" id="qamt">&nbsp;</div>
         <div class="brk" id="qbrk"></div>
@@ -373,6 +380,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
   </div>
 </section>
+<div class="qbar" id="qbar" aria-hidden="true"><b id="qbarAmt">Build your quote</b><a href="#qtotal">See total</a></div>
 </main>
 
 <footer>
@@ -518,8 +526,8 @@ function calc(){
  if(Q.mo==="s"){m=st>0?p.madd:p.ms;mtxt="a 5 to 8 second motion ad"}
  if(Q.mo==="l"){m=p.ml;mtxt="a 10 to 15 second motion ad"}
  const per=stillsPrice(st,p)+m,tot=per*Q.n;
- if(tot===0){lab.textContent="Pick at least one still or motion ad";amt.innerHTML="&nbsp;";brk.textContent="";snd.hidden=true;return}
- lab.textContent="Estimated total";amt.textContent=fmt(tot,p);
+ if(tot===0){document.getElementById("qbarAmt").textContent="";window.__qupd&&window.__qupd();lab.textContent="Pick at least one still or motion ad";amt.innerHTML="&nbsp;";brk.textContent="";snd.hidden=true;return}
+ lab.textContent="Estimated total";amt.textContent=fmt(tot,p);document.getElementById("qbarAmt").textContent=fmt(tot,p);window.__qupd&&window.__qupd();
  const parts=[];if(st)parts.push(st+(st===1?" still ad":" still ads"));if(mtxt)parts.push(mtxt);
  brk.textContent=`${Q.n} ${Q.n===1?"product":"products"}, each with ${parts.join(" and ")}. ${Q.n>1?fmt(per,p)+" per product.":""}`;
  snd.hidden=false;
@@ -545,6 +553,11 @@ document.querySelectorAll(".fmt button").forEach(b=>b.onclick=()=>{
   b.setAttribute("aria-pressed","true");const t=cv.currentTime,pl=!cv.paused;cv.src=b.dataset.src;cv.currentTime=t;if(pl)cv.play().catch(()=>{});
 });
 
+const qb=document.getElementById("qbar"),qt=document.getElementById("qtotal");let inSec=false,totVis=false;
+const upd=()=>qb.classList.toggle("on",inSec&&!totVis&&/\d/.test(document.getElementById("qbarAmt").textContent));
+window.__qupd=upd;
+new IntersectionObserver(es=>es.forEach(e=>{inSec=e.isIntersecting;upd()}),{threshold:.05}).observe(document.getElementById("price"));
+new IntersectionObserver(es=>es.forEach(e=>{totVis=e.isIntersecting;upd()}),{threshold:.3}).observe(qt);
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll(".rv").forEach(el=>ro.observe(el));
 </script>
