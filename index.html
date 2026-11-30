@@ -10,11 +10,11 @@
 <meta property="og:image" content="og.png">
 <link rel="icon" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/baskervville-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="baskervville-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Baskervville";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/baskervville-latin-400-italic.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Baskervville";font-style:italic;font-weight:400;font-display:swap;src:url(baskervville-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(inter-latin-500-normal.woff2) format("woff2")}
 :root{--ink:#000;--bone:#fff;--dim:#8c8c8c;--serif:"Baskervville",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{background:#000}
@@ -69,7 +69,7 @@ a{color:inherit}
 .cnt{position:absolute;right:6vw;bottom:calc(7svh + 14px);font:500 13px var(--sans);letter-spacing:.06em}
 
 /* work */
-.gal{position:relative;height:430vh;background:#000}
+.gal{position:relative;height:620vh;background:#000}
 .gstick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
 .track{display:flex;align-items:center;gap:3.2vw;padding:0 6vw;will-change:transform}
 .intro{flex:0 0 min(38vw,520px)}
@@ -145,7 +145,7 @@ footer{padding:28px 6vw 36px;background:#000;color:#6f6f6f;font-size:13px;displa
   <div class="notes" aria-hidden="true" id="notes"></div>
   <div class="pbox frame" aria-hidden="true"></div>
   <div class="reveal" id="reveal" aria-hidden="true">
-    <div class="pbox"><img src="ads/ad-wallet-brick.jpg" alt=""><img src="ads/ad-candle-cabin.jpg" alt=""><img src="ads/ad-wallet-leather.jpg" alt=""><img src="ads/ad-candle-fade.jpg" alt=""><img src="ads/ad-wallet-gift.jpg" alt=""><img src="ads/ad-candle-hours.jpg" alt=""><img src="ads/ad-wallet-carried.jpg" alt=""><img src="ads/ad-candle-gift.jpg" alt=""></div>
+    <div class="pbox"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/4fa3a265-199e-4149-9911-af865ef4635c.jpg" alt=""><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/c667dd61-9537-43ef-9af1-55f124f520ae.jpg" alt=""><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/115ba459-bd21-4c34-9a6f-1483c4985c32.jpg" alt=""><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/6e773438-912f-4981-9adb-07285b9b15a7.jpg" alt=""><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/f1f1b133-8529-4fcb-8079-e5e3fbbaac0d.jpg" alt=""><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/aa0c83e0-c1bf-4b68-9bd9-c9b12da91354.jpg" alt=""><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/71dc38a3-64ce-4305-8645-d0f3eb48fd49.jpg" alt=""><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/ed072046-07dd-4a83-852f-961490806277.jpg" alt=""></div>
   </div>
   <h1 class="h1" id="h1" aria-label="From research to ad.">From research to ad.</h1>
   <p class="sub">Orrivale Studios makes research-led ads for online brands.
@@ -166,19 +166,29 @@ footer{padding:28px 6vw 36px;background:#000;color:#6f6f6f;font-size:13px;displa
 <section class="gal" id="work" aria-label="Our work">
   <div class="gstick">
     <div class="track" id="track">
-      <div class="intro"><h2>The reason, as an ad.</h2><p>Concept ads for invented products. Each one starts from a product photo and one reason to buy. The last card is a concept commercial made the same way, with no shoot and no model booking.</p></div>
-      <figure class="card"><img src="ads/ad-wallet-brick.jpg" alt="Wallet ad: Stop sitting on a brick."></figure>
-      <figure class="card"><img src="ads/ad-wallet-leather.jpg" alt="Wallet ad: Full-grain leather you can see."></figure>
-      <figure class="card"><img src="ads/ad-wallet-carried.jpg" alt="Wallet ad: Made to be carried every day."></figure>
-      <figure class="card"><img src="ads/ad-wallet-gift.jpg" alt="Wallet ad: The gift he carries daily."></figure>
-      <figure class="card"><img src="ads/ad-candle-cabin.jpg" alt="Candle ad: Smells like a cabin at midnight."></figure>
-      <figure class="card"><img src="ads/ad-candle-fade.jpg" alt="Candle ad: Tired of candles that fade?"></figure>
-      <figure class="card"><img src="ads/ad-candle-hours.jpg" alt="Candle ad: Up to 50 hours. One wick."></figure>
-      <figure class="card"><img src="ads/ad-candle-gift.jpg" alt="Candle ad: The gift she will actually light."></figure>
-      <div class="card vid" id="vid">
-        <img src="shalimar-poster.jpg" alt="Poster for the Shalimar concept commercial">
-        <button type="button" id="play" aria-label="Play the Shalimar commercial"><span class="pl"></span></button>
+      <div class="intro"><h2>Our work.</h2><p>Ads and films for invented brands, each built on one question a buyer asks before paying. Every piece starts from a product photo: no shoot, no model booking.</p></div>
+      <div class="card vid" id="vid" data-src="shalimar-commercial-4x5.mp4" data-poster="shalimar-poster.jpg">
+        <img src="shalimar-poster.jpg" alt="Poster for the Shalimar jewellery commercial">
+        <button type="button" class="play" aria-label="Play the Shalimar jewellery commercial"><span class="pl"></span></button>
       </div>
+      <div class="card vid" id="vid2" data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/f71ce89d-6ec6-4745-95f5-2a8daafb3949.mp4" data-poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/9431379d-b316-4662-a17d-c14744463461.jpg">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/9431379d-b316-4662-a17d-c14744463461.jpg" alt="Poster for the wallet motion ad">
+        <button type="button" class="play" aria-label="Play the wallet motion ad"><span class="pl"></span></button>
+      </div>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/6e773438-912f-4981-9adb-07285b9b15a7.jpg" alt="ZAYVAR perfume ad: Made to outlast the workday." decoding="async"></figure>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/115ba459-bd21-4c34-9a6f-1483c4985c32.jpg" alt="Emerald Collar jewellery ad: Worn close. Kept for life." decoding="async"></figure>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/4fa3a265-199e-4149-9911-af865ef4635c.jpg" alt="Wallet ad: Stop sitting on a brick." decoding="async"></figure>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/c667dd61-9537-43ef-9af1-55f124f520ae.jpg" alt="Candle ad: Smells like a cabin at midnight." decoding="async"></figure>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/976b9c91-6353-41db-ac70-c67c0bfa021e.jpg" alt="ZAYVAR perfume ad: Don't blind-buy a full bottle." decoding="async"></figure>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/aa0c83e0-c1bf-4b68-9bd9-c9b12da91354.jpg" alt="Emerald Collar jewellery ad: Pre-order on WhatsApp." decoding="async"></figure>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/4cd5eb13-df12-42a0-b0df-45bf755e472c.jpg" alt="Wallet ad: Full-grain leather you can see." decoding="async"></figure>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/9e456945-2214-42e8-b9e8-039375d3895d.jpg" alt="Candle ad: The gift she will actually light." decoding="async"></figure>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/71dc38a3-64ce-4305-8645-d0f3eb48fd49.jpg" alt="ZAYVAR perfume ad: Wear it close." decoding="async"></figure>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/f1f1b133-8529-4fcb-8079-e5e3fbbaac0d.jpg" alt="Wallet ad: Made to be carried every day." decoding="async"></figure>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/ed072046-07dd-4a83-852f-961490806277.jpg" alt="Candle ad: Up to 50 hours. One wick." decoding="async"></figure>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/22fb3225-57ba-40a1-bbcc-4638a9c25fad.jpg" alt="ZAYVAR perfume ad: Four real notes. Named, not hidden." decoding="async"></figure>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/f33ca4c7-1fef-4d26-8c43-e3f25191b61f.jpg" alt="Wallet ad: The gift he carries daily." decoding="async"></figure>
+      <figure class="card"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/efe7da6d-31ae-4038-aeae-0a89de851b68.jpg" alt="Candle ad: Tired of candles that fade?" decoding="async"></figure>
     </div>
     <div class="grail" id="grail"><i></i></div>
   </div>
@@ -190,11 +200,11 @@ footer{padding:28px 6vw 36px;background:#000;color:#6f6f6f;font-size:13px;displa
     <div class="lead" id="lead">Now the ad.</div>
     <div class="mon" id="mon" aria-hidden="true">
       <div class="bezel"></div>
-      <div class="scr"><img src="ads/ad-wallet-brick.jpg" alt=""></div>
+      <div class="scr"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/6e773438-912f-4981-9adb-07285b9b15a7.jpg" alt=""></div>
       <div class="stand"></div><div class="base"></div>
     </div>
     <div class="wave" id="wave" aria-hidden="true"></div>
-    <div class="ad" id="ad"><img src="ads/ad-wallet-brick.jpg" alt="The finished ad"></div>
+    <div class="ad" id="ad"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KyPl5ic866xjIKZI0ubp6NGevn/6e773438-912f-4981-9adb-07285b9b15a7.jpg" alt="The finished ad"></div>
     <div class="cta" id="cta">
       <h2>We start with the reason.</h2>
       <p>DM what you're launching next.</p>
@@ -285,11 +295,11 @@ const hero=$('#hero'), reveal=$('#reveal');
     c.addEventListener('pointerleave',()=>{c.style.transform=''});
   });
 })();
-$('#play').addEventListener('click',()=>{
-  const v=document.createElement('video');v.src='shalimar-commercial-4x5.mp4';v.poster='shalimar-poster.jpg';
+document.querySelectorAll('.vid .play').forEach(b=>b.addEventListener('click',()=>{
+  const box=b.parentNode,v=document.createElement('video');v.src=box.dataset.src;v.poster=box.dataset.poster;
   v.controls=true;v.autoplay=true;v.playsInline=true;
-  const box=$('#vid');box.innerHTML='';box.appendChild(v);v.play&&v.play().catch(()=>{});
-});
+  box.innerHTML='';box.appendChild(v);v.play&&v.play().catch(()=>{});
+}));
 
 /* ending: ring tunnel, monitor, the ad leaves the screen */
 if(!reduce)(function(){
