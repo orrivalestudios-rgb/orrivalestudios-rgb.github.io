@@ -13,9 +13,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23f2efe9' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23f2efe9'/%3E%3C/svg%3E">
 <style>
-@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Baskervville";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/baskervville-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Baskervville";font-style:italic;font-weight:400;font-display:swap;src:url(baskervville-latin-400-italic.woff2) format("woff2")}
 :root{--bg:#050505;--fg:#f2efe9;--mute:rgba(242,239,233,.68);--gold:#c9a45c;--serif:"Baskervville",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -61,7 +61,7 @@ h2{font-size:clamp(34px,5.4vw,84px);max-width:11em}
 .chips button.on{background:var(--fg);color:#050505;border-color:var(--fg)}
 .brief input{all:unset;box-sizing:border-box;width:100%;border-bottom:1px solid rgba(242,239,233,.35);padding:10px 0;font-size:14px;color:var(--fg)}
 .brief input::placeholder{color:rgba(242,239,233,.45)}
-.btn{display:inline-block;align-self:flex-start;margin-top:6px;padding:17px 32px;background:var(--gold);color:#050505;text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:transform .25s,box-shadow .25s;cursor:pointer;border:0}
+.btn{display:inline-block;margin-top:30px;padding:17px 32px;background:var(--gold);color:#050505;text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:transform .25s,box-shadow .25s;cursor:pointer;border:0}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(201,164,92,.35)}
 .contact{margin-top:14px;font-size:13px;color:var(--mute)}
 .contact a{color:var(--fg);text-underline-offset:5px}
@@ -156,7 +156,7 @@ h2{font-size:clamp(34px,5.4vw,84px);max-width:11em}
   <h2>Jewellery</h2>
   <p class="sub">Light and texture, then the one detail that makes a buyer trust the piece.</p>
   <p class="tag">Sample film · fictional brand</p>
-  <div class="vf"><video muted loop playsinline preload="none" poster="assets/jewellery.webp" data-film="jewellery"><source src="assets/jewellery.mp4" type="video/mp4"></video></div>
+  <div class="vf"><video muted loop playsinline preload="none" poster="jewellery.webp" data-film="jewellery"><source src="jewellery.mp4" type="video/mp4"></video></div>
 </section>
 
 <section class="s ch" id="s3" data-label="Fashion">
@@ -164,7 +164,7 @@ h2{font-size:clamp(34px,5.4vw,84px);max-width:11em}
   <h2>Fashion</h2>
   <p class="sub">Movement and fabric, with a reason to stop on the product.</p>
   <p class="tag">Sample film · fictional brand</p>
-  <div class="vf"><video muted loop playsinline preload="none" poster="assets/fashion.webp" data-film="fashion"><source src="assets/fashion.mp4" type="video/mp4"></video></div>
+  <div class="vf"><video muted loop playsinline preload="none" poster="fashion.webp" data-film="fashion"><source src="fashion.mp4" type="video/mp4"></video></div>
 </section>
 
 <section class="s ch" id="s4" data-label="Fragrance">
@@ -172,8 +172,8 @@ h2{font-size:clamp(34px,5.4vw,84px);max-width:11em}
   <h2>Fragrance</h2>
   <p class="sub">A scent can't be shown, so we show what it feels like to wear it.</p>
   <p class="tag">Sample films · fictional brands</p>
-  <div class="vf"><video muted loop playsinline preload="none" poster="assets/cavalenne.webp" data-film="cavalenne"><source src="assets/cavalenne.mp4" type="video/mp4"></video></div>
-  <div class="vf"><video muted loop playsinline preload="none" poster="assets/noir.webp" data-film="noir"><source src="assets/noir.mp4" type="video/mp4"></video></div>
+  <div class="vf"><video muted loop playsinline preload="none" poster="cavalenne.webp" data-film="cavalenne"><source src="cavalenne.mp4" type="video/mp4"></video></div>
+  <div class="vf"><video muted loop playsinline preload="none" poster="noir.webp" data-film="noir"><source src="noir.mp4" type="video/mp4"></video></div>
 </section>
 
 <section class="s ch" id="s5" data-label="Still ads">
@@ -181,7 +181,7 @@ h2{font-size:clamp(34px,5.4vw,84px);max-width:11em}
   <h2>Still ads</h2>
   <p class="sub">Cut for paid social. One message each.</p>
   <p class="tag">Sample ads · fictional brands</p>
-  <div class="wall"><img src="assets/still-0.webp" alt="Sample fragrance still ad" loading="lazy"><img src="assets/still-4.webp" alt="Sample jewellery still ad" loading="lazy"><img src="assets/still-1.webp" alt="Sample fragrance still ad" loading="lazy"><img src="assets/still-5.webp" alt="Sample jewellery still ad" loading="lazy"><img src="assets/still-2.webp" alt="Sample fragrance still ad" loading="lazy"><img src="assets/still-3.webp" alt="Sample fragrance still ad" loading="lazy"></div>
+  <div class="wall"><img src="still-0.webp" alt="Sample fragrance still ad" loading="lazy"><img src="still-4.webp" alt="Sample jewellery still ad" loading="lazy"><img src="still-1.webp" alt="Sample fragrance still ad" loading="lazy"><img src="still-5.webp" alt="Sample jewellery still ad" loading="lazy"><img src="still-2.webp" alt="Sample fragrance still ad" loading="lazy"><img src="still-3.webp" alt="Sample fragrance still ad" loading="lazy"></div>
 </section>
 
 <section class="s" id="s6" data-label="Process">
@@ -204,11 +204,7 @@ h2{font-size:clamp(34px,5.4vw,84px);max-width:11em}
       <li><b>1</b>Product film for Reels and ads</li>
     </ul>
     <p class="alt">Everything one product launch needs. Prefer to start smaller? A single Film is available on its own.</p>
-    <form class="brief" id="brief" onsubmit="return false">
-      <div class="chips" id="chips"><button type="button" data-c="Jewellery">Jewellery</button><button type="button" data-c="Fashion">Fashion</button><button type="button" data-c="Fragrance">Fragrance</button></div>
-      <input id="plink" type="text" placeholder="Link to your product or brand (optional)" autocomplete="off">
-      <a class="btn" id="send" href="mailto:orrivalestudios@gmail.com?subject=Launch%20Set%20enquiry">Start your Launch Set</a>
-    </form>
+    <a class="btn" href="mailto:orrivalestudios@gmail.com?subject=Launch%20Set%20enquiry">Start your Launch Set</a>
     <p class="contact">or write to <a href="mailto:orrivalestudios@gmail.com">orrivalestudios@gmail.com</a></p>
   </div>
   <p class="foot">Sample work on this page is for fictional brands.</p>
