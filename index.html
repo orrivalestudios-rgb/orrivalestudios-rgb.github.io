@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Orrivale Studios | Product films and ads for jewellery, fashion and fragrance brands</title>
-<meta name="description" content="Orrivale Studios makes product films and ads for jewellery, fashion and fragrance brands. Every project starts with research.">
+<meta name="description" content="Give them one reason to buy. Orrivale Studios makes product films and ads for jewellery, fashion and fragrance brands.">
 <meta name="theme-color" content="#050505">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Orrivale Studios">
@@ -16,25 +16,26 @@
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Baskervville";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/baskervville-latin-400-italic.woff2) format("woff2")}
-:root{--bg:#050505;--fg:#f2efe9;--mute:rgba(242,239,233,.64);--gold:#c9a45c;--serif:"Baskervville",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+:root{--bg:#050505;--fg:#f2efe9;--mute:rgba(242,239,233,.68);--gold:#c9a45c;--serif:"Baskervville",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 body{min-height:100vh;overflow-x:hidden}
 a{color:inherit}
-#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
 header{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,48px);mix-blend-mode:difference}
 .word{font-weight:500;letter-spacing:.34em;font-size:12px;text-transform:uppercase;text-decoration:none}
 .cta-top{font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(242,239,233,.4);padding-bottom:3px}
-#track{position:relative;height:900vh;z-index:2}
+#track{position:relative;height:1000vh;z-index:2}
 .s{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(22px,6vw,90px);opacity:0;pointer-events:none;will-change:opacity,transform}
 .s.on{pointer-events:auto}
-.s::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,5,5,.7) 0%,rgba(5,5,5,.42) 44%,rgba(5,5,5,0) 78%);pointer-events:none}
+.s::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,5,5,.74) 0%,rgba(5,5,5,.46) 40%,rgba(5,5,5,0) 70%);pointer-events:none}
 .kicker{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;text-shadow:0 1px 18px #000}
-h1,h2{font-family:var(--serif);font-style:italic;font-weight:400;line-height:1.04;letter-spacing:-.01em;text-shadow:0 2px 40px rgba(0,0,0,.8)}
-h1{font-size:clamp(38px,7.2vw,110px);max-width:13.5em}
-h2{font-size:clamp(34px,5.6vw,88px);max-width:12em}
+h1,h2{font-family:var(--serif);font-style:italic;font-weight:400;line-height:1.04;letter-spacing:-.01em;text-shadow:0 2px 40px rgba(0,0,0,.85)}
+h1{font-size:clamp(40px,7.2vw,112px);max-width:9em}
+h2{font-size:clamp(34px,5.4vw,84px);max-width:11em}
 .ch h2{font-size:clamp(44px,7vw,112px)}
-.sub{margin-top:26px;max-width:30em;font-size:clamp(14px,1.25vw,17px);line-height:1.6;color:var(--mute);text-shadow:0 1px 20px rgba(0,0,0,.9)}
+.sub{margin-top:26px;max-width:28em;font-size:clamp(14px,1.25vw,17px);line-height:1.6;color:var(--mute);text-shadow:0 1px 20px rgba(0,0,0,.9)}
+.sub.big{font-size:clamp(15px,1.5vw,20px);color:var(--fg)}
 .hint{position:absolute;left:clamp(22px,6vw,90px);bottom:30px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 .hint i{display:inline-block;width:1px;height:26px;background:var(--mute);vertical-align:middle;margin-left:12px;animation:dr 1.8s ease-in-out infinite;transform-origin:top}
 @keyframes dr{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
@@ -42,15 +43,29 @@ h2{font-size:clamp(34px,5.6vw,88px);max-width:12em}
 .step{max-width:16em;text-shadow:0 1px 20px rgba(0,0,0,.9)}
 .step b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(26px,3vw,44px);color:var(--gold);margin-bottom:8px}
 .step span{font-size:14px;line-height:1.55;color:var(--mute)}
-.end{align-items:flex-start}
-.offers{display:flex;gap:clamp(24px,5vw,72px);margin-top:34px;flex-wrap:wrap;text-shadow:0 1px 20px rgba(0,0,0,.9)}
-.offer b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(26px,2.8vw,40px)}
-.offer span{display:block;margin-top:6px;font-size:13.5px;color:var(--mute);max-width:16em;line-height:1.5}
-.btn{display:inline-block;margin-top:36px;padding:16px 30px;border:1px solid var(--gold);color:var(--fg);text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:background .3s,color .3s}
-.btn:hover{background:var(--gold);color:#050505}
-.contact{margin-top:20px;font-size:14px;color:var(--mute)}
+.tag{margin-top:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,239,233,.5)}
+/* finale: Launch Set */
+.end{padding-top:70px}
+.end::before{background:linear-gradient(90deg,rgba(5,5,5,.86) 0%,rgba(5,5,5,.6) 42%,rgba(5,5,5,0) 68%)}
+.ls{max-width:30em;position:relative}
+.ls .badge{display:inline-block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#050505;background:var(--gold);padding:6px 12px;margin-bottom:20px}
+.ls h2{font-size:clamp(52px,7.6vw,118px);max-width:none}
+.ls ul{list-style:none;margin-top:26px;display:grid;gap:12px}
+.ls li{display:flex;align-items:baseline;gap:16px;font-size:clamp(15px,1.4vw,19px);text-shadow:0 1px 18px #000}
+.ls li b{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold);font-size:1.7em;min-width:1.1em}
+.ls .alt{margin-top:22px;font-size:13.5px;color:var(--mute);max-width:26em;line-height:1.5}
+.brief{margin-top:26px;display:flex;flex-direction:column;gap:12px;max-width:26em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{all:unset;cursor:pointer;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;border:1px solid rgba(242,239,233,.3);transition:all .25s}
+.chips button:hover{border-color:var(--fg)}
+.chips button.on{background:var(--fg);color:#050505;border-color:var(--fg)}
+.brief input{all:unset;box-sizing:border-box;width:100%;border-bottom:1px solid rgba(242,239,233,.35);padding:10px 0;font-size:14px;color:var(--fg)}
+.brief input::placeholder{color:rgba(242,239,233,.45)}
+.btn{display:inline-block;align-self:flex-start;margin-top:6px;padding:17px 32px;background:var(--gold);color:#050505;text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:transform .25s,box-shadow .25s;cursor:pointer;border:0}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(201,164,92,.35)}
+.contact{margin-top:14px;font-size:13px;color:var(--mute)}
 .contact a{color:var(--fg);text-underline-offset:5px}
-.foot{position:absolute;left:clamp(22px,6vw,90px);bottom:16px;font-size:10.5px;letter-spacing:.06em;color:rgba(242,239,233,.4)}
+.foot{position:absolute;left:clamp(22px,6vw,90px);bottom:16px;font-size:10.5px;letter-spacing:.06em;color:rgba(242,239,233,.42)}
 /* chapter nav */
 .nav{position:fixed;z-index:6;right:clamp(14px,2vw,28px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;align-items:flex-end}
 .nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:transparent;transition:color .3s}
@@ -58,80 +73,115 @@ h2{font-size:clamp(34px,5.6vw,88px);max-width:12em}
 .nav button:hover{color:var(--mute)}
 .nav button.on i{background:var(--gold);border-color:var(--gold);transform:scale(1.3)}
 .nav button.on{color:var(--fg)}
+/* sound toggle */
+#snd{all:unset;position:fixed;z-index:6;right:clamp(20px,4vw,48px);bottom:26px;cursor:pointer;display:none;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg);padding:10px 16px;border:1px solid rgba(242,239,233,.3);background:rgba(5,5,5,.5);backdrop-filter:blur(8px)}
+#snd.show{display:flex}
+#snd:hover{border-color:var(--gold)}
+/* cursor */
+.cur{position:fixed;z-index:30;left:0;top:0;pointer-events:none;display:none}
+.cur i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--fg)}
+.cur b{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(242,239,233,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s;display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:transparent}
+.cur.hot b{transform:scale(1.9);background:rgba(242,239,233,.92);color:#050505}
+.fine .cur{display:block}
+.fine,.fine *{cursor:none!important}
+.fine a,.fine button,.fine input{cursor:none!important}
 /* films: hidden sources in WebGL mode */
 .vf{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden}
 .vf video{width:2px;height:2px}
+.wall{display:none}
 /* preloader */
-#pre{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .9s ease .1s}
+#pre{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .9s ease .1s}
 #pre.done{opacity:0;pointer-events:none}
 #pre .w{font-weight:500;letter-spacing:.5em;font-size:13px;text-transform:uppercase;padding-left:.5em}
 #pre .bar{width:140px;height:1px;background:rgba(242,239,233,.18);overflow:hidden}
 #pre .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+.go .rv{opacity:1;transform:none}
+.go .rv.d1{transition-delay:.15s}.go .rv.d2{transition-delay:.3s}.go .rv.d3{transition-delay:.45s}
 @media (max-width:760px){
-  .s{justify-content:flex-end;padding-bottom:13vh}
-  .s::before{background:linear-gradient(0deg,rgba(5,5,5,.82) 0%,rgba(5,5,5,.5) 45%,rgba(5,5,5,0) 80%)}
+  .s{justify-content:flex-end;padding-bottom:12vh}
+  .s::before{background:linear-gradient(0deg,rgba(5,5,5,.86) 0%,rgba(5,5,5,.55) 48%,rgba(5,5,5,0) 82%)}
+  .end::before{background:linear-gradient(0deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.7) 55%,rgba(5,5,5,0) 85%)}
   .nav{display:none}
   .ch h2{font-size:clamp(40px,12vw,64px)}
   .hint{bottom:18px}
+  .end{padding-top:0;padding-bottom:7vh}
+  .brief .chips,.brief input{display:none}
+  .ls ul{gap:8px;margin-top:16px}
+  .ls .alt{display:none}
+  .ls h2{font-size:clamp(46px,14vw,70px)}
+  #snd{bottom:auto;top:64px;right:16px}
 }
 /* STATIC fallback (no WebGL / reduced motion / in-app browsers) */
-.static #gl,.static .nav,.static .hint,.static #pre{display:none}
+.static #gl,.static .nav,.static .hint,.static #pre,.static #snd,.static .cur{display:none}
+.static,.static *{cursor:auto!important}
 .static #track{height:auto}
-.static .s{position:relative;opacity:1!important;transform:none!important;pointer-events:auto;min-height:62vh;padding-top:110px;padding-bottom:70px;justify-content:center}
+.static .s{position:relative;opacity:1!important;transform:none!important;pointer-events:auto;min-height:60vh;padding-top:110px;padding-bottom:70px;justify-content:center}
 .static .s::before{display:none}
+.static .rv{opacity:1;transform:none}
 .static header{position:absolute}
-.static .vf{position:static;width:min(320px,70vw);height:auto;opacity:1;pointer-events:auto;margin-top:30px;aspect-ratio:9/16;background:#000}
+.static .vf{position:static;width:min(320px,72vw);height:auto;opacity:1;pointer-events:auto;margin-top:30px;aspect-ratio:9/16;background:#000;display:inline-block;margin-right:14px;vertical-align:top}
 .static .vf video{width:100%;height:100%;object-fit:cover;display:block}
-.grid{display:none}
-.static .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0 clamp(22px,6vw,90px) 60px}
-.grid div{aspect-ratio:4/5;background:url(assets/atlas.webp) no-repeat;background-size:800% 500%;background-color:#111}
+.static .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:30px;max-width:900px}
+.static .wall img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.static .brief .chips,.static .brief input{display:none}
 </style>
 </head>
 <body>
 <div id="pre"><div class="w">Orrivale</div><div class="bar"><i id="preb"></i></div></div>
 <canvas id="gl" aria-hidden="true"></canvas>
+<div class="cur" id="cur"><b id="curl"></b><i></i></div>
 <header>
   <a class="word" href="#">Orrivale</a>
   <a class="cta-top" href="mailto:orrivalestudios@gmail.com">Start a launch</a>
 </header>
 <nav class="nav" id="nav" aria-label="Chapters"></nav>
+<button id="snd" type="button" aria-label="Toggle sound">Sound off</button>
 
 <div id="track"></div>
 
 <section class="s" id="s0" data-label="Intro">
-  <h1>Product films and ads for jewellery, fashion and fragrance brands.</h1>
+  <h1 class="rv">Give them one reason to buy.</h1>
+  <p class="sub big rv d1">Product films and ads for jewellery, fashion and fragrance brands.</p>
+  <div class="hint rv d2">Scroll<i></i></div>
+</section>
+
+<section class="s" id="s1" data-label="Idea">
+  <h2>Most ads try to say five things. The good ones say one.</h2>
   <p class="sub">Every project starts with research: who buys this product, and what makes them hesitate.</p>
-  <div class="hint">Scroll<i></i></div>
 </section>
 
-<section class="s" id="s1" data-label="Problem">
-  <h2>Most ads repeat one message.</h2>
-</section>
-
-<section class="s" id="s2" data-label="Idea">
-  <h2>A good one gives a single reason to buy.</h2>
-</section>
-
-<section class="s ch" id="s3" data-label="Jewellery">
+<section class="s ch" id="s2" data-label="Jewellery">
   <div class="kicker">01 / Jewellery</div>
   <h2>Jewellery</h2>
-  <p class="sub">Light, texture and the one detail a buyer needs in order to trust the piece.</p>
+  <p class="sub">Light and texture, then the one detail that makes a buyer trust the piece.</p>
+  <p class="tag">Sample film · fictional brand</p>
   <div class="vf"><video muted loop playsinline preload="none" poster="assets/jewellery.webp" data-film="jewellery"><source src="assets/jewellery.mp4" type="video/mp4"></video></div>
 </section>
 
-<section class="s ch" id="s4" data-label="Fashion">
+<section class="s ch" id="s3" data-label="Fashion">
   <div class="kicker">02 / Fashion</div>
   <h2>Fashion</h2>
-  <p class="sub">Movement, fabric and a reason to stop on the product.</p>
+  <p class="sub">Movement and fabric, with a reason to stop on the product.</p>
+  <p class="tag">Sample film · fictional brand</p>
   <div class="vf"><video muted loop playsinline preload="none" poster="assets/fashion.webp" data-film="fashion"><source src="assets/fashion.mp4" type="video/mp4"></video></div>
 </section>
 
-<section class="s ch" id="s5" data-label="Fragrance">
+<section class="s ch" id="s4" data-label="Fragrance">
   <div class="kicker">03 / Fragrance</div>
   <h2>Fragrance</h2>
   <p class="sub">A scent can't be shown, so we show what it feels like to wear it.</p>
-  <div class="vf"><video muted loop playsinline preload="none" poster="assets/fragrance-a.webp" data-film="fragrance-a"><source src="assets/fragrance-a.mp4" type="video/mp4"></video></div>
-  <div class="vf"><video muted loop playsinline preload="none" poster="assets/fragrance-b.webp" data-film="fragrance-b"><source src="assets/fragrance-b.mp4" type="video/mp4"></video></div>
+  <p class="tag">Sample films · fictional brands</p>
+  <div class="vf"><video muted loop playsinline preload="none" poster="assets/cavalenne.webp" data-film="cavalenne"><source src="assets/cavalenne.mp4" type="video/mp4"></video></div>
+  <div class="vf"><video muted loop playsinline preload="none" poster="assets/noir.webp" data-film="noir"><source src="assets/noir.mp4" type="video/mp4"></video></div>
+</section>
+
+<section class="s ch" id="s5" data-label="Still ads">
+  <div class="kicker">04 / Still ads</div>
+  <h2>Still ads</h2>
+  <p class="sub">Cut for paid social. One message each.</p>
+  <p class="tag">Sample ads · fictional brands</p>
+  <div class="wall"><img src="assets/still-0.webp" alt="Sample fragrance still ad" loading="lazy"><img src="assets/still-4.webp" alt="Sample jewellery still ad" loading="lazy"><img src="assets/still-1.webp" alt="Sample fragrance still ad" loading="lazy"><img src="assets/still-5.webp" alt="Sample jewellery still ad" loading="lazy"><img src="assets/still-2.webp" alt="Sample fragrance still ad" loading="lazy"><img src="assets/still-3.webp" alt="Sample fragrance still ad" loading="lazy"></div>
 </section>
 
 <section class="s" id="s6" data-label="Process">
@@ -140,25 +190,31 @@ h2{font-size:clamp(34px,5.6vw,88px);max-width:12em}
   <div class="steps">
     <div class="step"><b>Research</b><span>Who buys this product, and what makes them hesitate.</span></div>
     <div class="step"><b>Film</b><span>A short product film, made for Reels and paid social.</span></div>
-    <div class="step"><b>Stills</b><span>Still ads cut from the same shoot.</span></div>
+    <div class="step"><b>Stills</b><span>Still ads cut to carry that one reason to buy.</span></div>
   </div>
 </section>
 
-<section class="s end" id="s7" data-label="Start">
-  <div class="kicker">Start a launch</div>
-  <h2>Your product, in the next ad they see.</h2>
-  <div class="offers">
-    <div class="offer"><b>Film</b><span>One short product film for Reels and paid social.</span></div>
-    <div class="offer"><b>Launch Set</b><span>The film plus still ads for the same launch.</span></div>
+<section class="s end" id="s7" data-label="Launch Set">
+  <div class="ls">
+    <span class="badge">The Launch Set</span>
+    <h2>Launch Set</h2>
+    <ul>
+      <li><b>1</b>A brief built on the research</li>
+      <li><b>4</b>Still ads for paid social</li>
+      <li><b>1</b>Product film for Reels and ads</li>
+    </ul>
+    <p class="alt">Everything one product launch needs. Prefer to start smaller? A single Film is available on its own.</p>
+    <form class="brief" id="brief" onsubmit="return false">
+      <div class="chips" id="chips"><button type="button" data-c="Jewellery">Jewellery</button><button type="button" data-c="Fashion">Fashion</button><button type="button" data-c="Fragrance">Fragrance</button></div>
+      <input id="plink" type="text" placeholder="Link to your product or brand (optional)" autocomplete="off">
+      <a class="btn" id="send" href="mailto:orrivalestudios@gmail.com?subject=Launch%20Set%20enquiry">Start your Launch Set</a>
+    </form>
+    <p class="contact">or write to <a href="mailto:orrivalestudios@gmail.com">orrivalestudios@gmail.com</a></p>
   </div>
-  <a class="btn" href="mailto:orrivalestudios@gmail.com?subject=Launch%20enquiry">Email us about your launch</a>
-  <p class="contact">orrivalestudios@gmail.com</p>
   <p class="foot">Sample work on this page is for fictional brands.</p>
 </section>
 
-<div class="grid" aria-hidden="true" id="grid"></div>
-
 <script src="tunnel.js"></script>
-<noscript><style>#pre{display:none}.s{position:relative;opacity:1;min-height:60vh}#track{height:auto}#gl{display:none}</style></noscript>
+<noscript><style>#pre{display:none}.s{position:relative;opacity:1;min-height:60vh}#track{height:auto}#gl,.cur{display:none}.rv{opacity:1;transform:none}</style></noscript>
 </body>
 </html>
